@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="https://www.thymeleaf.org/">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advent of Code 2026</title>
+    <link href="/static/main.css" rel="stylesheet">
+</head>
+<body>
+<h1>Advent of Code 2026 Solver</h1>
+
+<fieldset>
+    <legend>Upload file to solve</legend>
+    <form id="upload-form" method="POST" enctype="multipart/form-data" action="/" th:object="${formData}">
+        <div class="upload-form">
+            <label for="day">Which day to solve?</label>
+            <input type="number" id="day" name="day" th:field="*{day}" required/>
+            <div th:if="${#fields.hasErrors('day')}"
+                 th:errors="*{day}"
+                 class="error">
+            </div>
+        </div>
+        <div class="upload-form">
+            <input type="file" id="file" name="file" accept="text/plain" required/>
+            <div th:if="${#fields.hasErrors('file')}"
+                 th:errors="*{file}"
+                 class="error">
+            </div>
+        </div>
+        <div class="upload-form">
+            <input type="submit" id="submit" value="Upload"/>
+        </div>
+    </form>
+</fieldset>
+
+<h2>Solution</h2>
+<th:block th:if="${solution != null}">
+    <p th:text="${solution.getPartOne()}"></p>
+    <p th:text="${solution.getPartTwo()}"></p>
+</th:block>
+
+
+</body>
+</html>

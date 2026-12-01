@@ -1,0 +1,7 @@
+form.upload-form {
+    display: table;
+}
+
+div.upload-form {
+    display: table-row;
+}
