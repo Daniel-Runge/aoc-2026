@@ -14,7 +14,7 @@
     <form id="upload-form" method="POST" enctype="multipart/form-data" action="/" th:object="${formData}">
         <div class="upload-form">
             <label for="day">Which day to solve?</label>
-            <input type="number" id="day" name="day" th:field="*{day}" required/>
+            <input type="number" id="day" name="day" th:field="*{day}" required min="1" max="24"/>
             <div th:if="${#fields.hasErrors('day')}"
                  th:errors="*{day}"
                  class="error">
