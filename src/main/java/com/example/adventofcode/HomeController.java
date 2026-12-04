@@ -25,6 +25,7 @@ public class HomeController {
     @GetMapping("/")
     public String index(Model model) {
         model.addAttribute("formData", new FormData());
+        logger.info("Index page loaded");
         return "index";
     }
 
@@ -32,6 +33,7 @@ public class HomeController {
     public String solve(@Valid @ModelAttribute FormData formData,
                         BindingResult result,
                         Model model) {
+        logger.info("Solving day {} with file {}", formData.getDay(), formData.getFile().getOriginalFilename());
         if (result.hasErrors()) {
             return "index";
         }
