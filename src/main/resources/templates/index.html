@@ -35,10 +35,13 @@
 
 <h2>Solution</h2>
 <th:block th:if="${solution != null}">
-    <p th:text="${solution.getPartOne()}"></p>
-    <p th:text="${solution.getPartTwo()}"></p>
+    <h1>Part 1 solution:</h1>
+        <p th:if="${solution.getPartOne() != null}" th:text="${solution.getPartOne()}"></p>
+        <p th:unless="${solution.getPartOne() != null}">Not solved for this day yet</p>
+    <h1>Part 2 solution:</h1>
+        <p th:if="${solution.getPartTwo() != null}" th:text="${solution.getPartTwo()}"></p>
+        <p th:unless="${solution.getPartTwo() != null}">Not solved for this day yet</p>
 </th:block>
-
 
 </body>
 </html>

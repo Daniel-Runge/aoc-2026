@@ -1,6 +1,6 @@
 package com.example.adventofcode;
 
 public interface Solver {
-    Integer solvePartOne(Byte[] input);
-    Integer solvePartTwo(Byte[] input);
+    Integer solvePartOne(byte[] input);
+    Integer solvePartTwo(byte[] input);
 }
